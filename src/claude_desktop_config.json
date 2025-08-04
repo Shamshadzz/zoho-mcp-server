@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "zoho-dsr-mcp-server": {
+      "command": "node",
+      "args": ["C:\\Users\\Shamshad Choudhary\\OneDrive - Centre for Computational Technologies Private Limited\\Documents\\zoho-mcp-server\\dist\\index.js"],
+      "env": {
+        "GITHUB_TOKEN": "GITHUB_TOKEN"
+      }
+    }
+  }
+}

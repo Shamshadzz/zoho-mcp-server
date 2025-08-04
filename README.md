@@ -65,3 +65,41 @@ The server will run using stdio transport and is ready to accept MCP requests.
 ## License
 
 MIT
+
+## Using This Server as a Tool Provider in Claude AI Desktop
+
+You can connect this MCP server to Claude AI Desktop (or any Claude client that supports MCP stdio tool providers) to enable Claude to use Zoho People tools.
+
+### Steps:
+
+1. **Start the MCP server**
+
+   - Open a terminal in your project directory and run:
+     ```sh
+     npm start
+     ```
+     or (for development):
+     ```sh
+     npx ts-node src/index.ts
+     ```
+
+2. **Configure Claude AI Desktop to use your MCP server as a tool provider**
+
+   - In Claude AI Desktop, go to the settings or tool integrations section.
+   - Add a new MCP tool provider and set the command to launch your server. For example:
+     - Command: `node dist/index.js` (if you have built the project)
+     - Or: `npx ts-node src/index.ts` (for TypeScript source)
+     - Set the working directory to your project folder.
+
+3. **Use the tools in Claude**
+   - Once configured, you can ask Claude to use the tools by natural language prompts, e.g.:
+     - "Get my DSR history for last week."
+     - "Submit a DSR for today."
+   - Claude will call the appropriate tool on your MCP server and use the result in its response.
+
+**Note:**
+
+- The server communicates via stdio, not HTTP. Make sure only one instance is running and that the working directory is correct.
+- You can view the available tools and their required parameters in the `src/index.ts` file or by inspecting the tool list in Claude's UI.
+
+---
